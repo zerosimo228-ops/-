@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#071b18">
+<title>نجومية مصرية | مسيرة لاعب</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><span class="ballmark">⚽</span><div><b>نجومية مصرية</b><small>رحلتك من الدرجة الرابعة للقمة</small></div></div>
+    <div class="topstats"><span id="season">الموسم 1</span><span id="cash">0 ج.م</span></div>
+  </header>
+  <main>
+    <section id="career" class="screen active">
+      <div class="hero">
+        <div><p class="eyebrow">حكاية لاعب</p><h1 id="playerTitle">لسه البداية…</h1><p id="playerSub">اسمك هيتكتب في تاريخ الكرة المصرية؟</p></div>
+        <div class="rating"><strong id="ovr">52</strong><small>التقييم</small></div>
+      </div>
+      <div class="profile-grid">
+        <article class="panel profile">
+          <div class="panel-head"><h2>بطاقتك</h2><span class="tag" id="clubTag">نادي مركز الشباب</span></div>
+          <div class="player-card"><div class="avatar">👟</div><div><h3 id="pname">لاعب جديد</h3><p id="position">جناح أيمن · مصر</p><p class="muted" id="division">الدرجة الرابعة</p></div></div>
+          <div class="stats"><div><b id="pace">61</b><small>سرعة</small></div><div><b id="shot">48</b><small>تسديد</small></div><div><b id="pass">50</b><small>تمرير</small></div><div><b id="stamina">65</b><small>لياقة</small></div></div>
+        </article>
+        <article class="panel next-match">
+          <div class="panel-head"><h2>المباراة القادمة</h2><span class="tag live-tag">استعد</span></div>
+          <div class="fixture"><div><span class="crest">🟢</span><b id="homeClub">مركز الشباب</b></div><span class="versus">VS</span><div><span class="crest">🔴</span><b id="awayClub">نادي السنبلاوين</b></div></div>
+          <p class="muted" id="matchInfo">دوري الدرجة الرابعة · الجولة 1</p>
+          <button class="primary" id="playMatch">العب المباراة <span>←</span></button>
+        </article>
+      </div>
+      <div class="grid2">
+        <article class="panel"><div class="panel-head"><h2>تطورك</h2><span class="muted">كل مباراة بتفرق</span></div><div class="progressline"><span>الخبرة</span><b id="xpText">0 / 100</b></div><div class="bar"><i id="xpBar"></i></div><div class="progressline"><span>سمعتك</span><b id="repText">10</b></div><div class="bar"><i id="repBar"></i></div></article>
+        <article class="panel"><div class="panel-head"><h2>آخر الأخبار</h2><span class="tag">النادي</span></div><p id="news">المدرب مستني يشوف مستواك في أول مباراة.</p><button class="secondary" data-tab="messages">افتح رسائل السوشيال</button></article>
+      </div>
+      <div class="panel actions"><h2>إدارة مسيرتك</h2><div class="actionrow"><button class="secondary" data-tab="training">التدريب</button><button class="secondary" data-tab="offers">عروض الأندية</button><button class="secondary" data-tab="messages">الرسائل</button></div></div>
+    </section>
+
+    <section id="match" class="screen">
+      <div class="match-head"><div><p class="eyebrow">دوري الدرجة الرابعة</p><h2 id="matchTitle">مركز الشباب × السنبلاوين</h2></div><div class="score"><span id="clock">00:00</span><b id="score">0 - 0</b></div></div>
+      <div class="pitch-wrap"><canvas id="pitch" width="1000" height="600"></canvas>
+        <div class="hud"><span id="hint">تحرك بالأسهم أو WASD</span><button id="cameraBtn" class="cam-btn">المنظور: جانبي</button></div>
+      </div>
+      <div class="match-controls">
+        <div class="keys"><span>↑</span><span>↓</span><span>←</span><span>→</span><small>الحركة</small></div>
+        <button id="shootBtn" class="shoot">تسديد ⚽</button><button id="passBtn" class="secondary">تمرير</button><button id="pauseBtn" class="secondary">إيقاف</button>
+      </div>
+      <p class="muted small">على الموبايل: استخدم عصا التحكم والأزرار. سجّل أو اصنع هدفًا عشان ترفع تقييمك.</p>
+      <div id="touchControls" class="touch-controls"><div class="dpad"><button data-move="up">▲</button><div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div></div><div class="touch-actions"><button id="touchPass">تمرير</button><button id="touchShoot">تسديد</button></div></div>
+    </section>
+
+    <section id="training" class="screen">
+      <div class="page-title"><p class="eyebrow">تطوير مستواك</p><h1>التدريب</h1><p class="muted">اختار تدريب واحد قبل المباراة. التدريب بيستهلك جزء من اللياقة.</p></div>
+      <div class="training-list">
+        <article class="panel train"><div class="train-icon">⚡</div><div><h3>انطلاق وسرعة</h3><p class="muted">يزود السرعة +3</p></div><button data-train="pace">ابدأ</button></article>
+        <article class="panel train"><div class="train-icon">🎯</div><div><h3>إنهاء الهجمات</h3><p class="muted">يزود التسديد +3</p></div><button data-train="shot">ابدأ</button></article>
+        <article class="panel train"><div class="train-icon">🧠</div><div><h3>تمرير ورؤية الملعب</h3><p class="muted">يزود التمرير +3</p></div><button data-train="pass">ابدأ</button></article>
+      </div>
+      <p id="trainingMsg" class="notice">التدريب متاح مرة واحدة بين كل مباراتين.</p>
+    </section>
+
+    <section id="offers" class="screen">
+      <div class="page-title"><p class="eyebrow">مستقبلك الكروي</p><h1>عروض الأندية</h1><p class="muted">الأندية الكبيرة مش هتخبط على بابك من أول يوم. اثبت نفسك الأول.</p></div>
+      <div id="offersList"></div>
+    </section>
+
+    <section id="messages" class="screen">
+      <div class="page-title"><p class="eyebrow">خارج الملعب</p><h1>السوشيال ميديا</h1><p class="muted">ردودك بتأثر على سمعتك وعلاقتك بالجمهور والأندية.</p></div>
+      <div id="messageList"></div>
+    </section>
+  </main>
+  <nav class="bottomnav">
+    <button class="active" data-tab="career"><span>🏠</span>المسيرة</button>
+    <button data-tab="training"><span>🏋️</span>التدريب</button>
+    <button data-tab="offers"><span>📋</span>العروض</button>
+    <button data-tab="messages"><span>💬</span>الرسائل</button>
+  </nav>
+  <div id="modal" class="modal hidden"><div class="modal-card"><button class="close" id="closeModal">×</button><div id="modalContent"></div></div></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
